@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm]{geometry}
+\definecolor{pine}{RGB}{14,78,69}
+\definecolor{slate}{RGB}{65,85,89}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,
+pdftitle={Recurring peaks and sharp small-garden bounds for greedy bamboo trimming},
+pdfauthor={RoboterAtlas Research},pdfsubject={Discrete algorithms and scheduling}]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\topic}[1]{\par{\color{pine}\sffamily\bfseries\Large #1\par}\vspace{2mm}}
+\newcommand{\parthead}[1]{\par\medskip{\color{pine}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\pap}[2]{\href{#1}{\textit{#2}}}
+\makeatletter
+\def\ps@research{%
+\def\@oddhead{\color{slate}\small\sffamily Discrete scheduling\hfil Preprint\quad 30 December 2026}%
+\let\@evenhead\@oddhead
+\def\@oddfoot{\color{slate}\small\sffamily Greedy bamboo trimming\hfil\thepage}%
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+
+{\sffamily\bfseries\color{pine}\fontsize{23}{27}\selectfont
+Recurring peaks and sharp small-garden\\bounds for greedy bamboo trimming\par}
+\newcommand{\paperbyline}{RoboterAtlas Research}
+\ifx\paperbyline\empty\else{\small\paperbyline\par}\fi
+\vspace{2mm}
+\textbf{Abstract.}
+A single garden of nine bamboos forces Greedy above twice the total growth
+infinitely often, with no tied maximum. The violations occur exactly at steps
+$961+739k$, $k\ge0$. We also determine the smallest garden admitting even one
+strict violation. Seven never suffice, and eight do. With eight bamboos the
+sharp normalized maximum over all histories is $1710/839$. The recurrence
+proof fits on this page. The upper bounds use two finite certificates.
+
+\parthead{1 \quad A fixed instance with infinitely many violations}
+Let $r_i>0$ be constant real rates, $S=\sum_i r_i$, and $x(0)=0$.
+At step $t\ge1$ set $h(t)=x(t-1)+r$ and $M_t=\max_i h_i(t)$. Greedy
+sets one maximizing entry of $h(t)$ to zero to obtain $x(t)$, leaving all
+others unchanged. We measure \emph{before} the cut. Our first step is step
+zero in \cite{jk}. Dividing every rate by $S$ normalizes the total to one.
+
+\begin{theorem}
+For $r=(1577,526,421,345,117,56,50,39,22)$ the maximum is unique at
+every step. Exactly when $t=961+739k$, $k\in\mathbb Z_{\ge0}$, we have
+$M_t>2S$. Each such peak is $6308$, whereas $2S=6306$.
+\end{theorem}
+
+\textbf{Proof.} The following complete integer calculation checks the prefix
+and one period. It runs in standard Python 3.
+\begingroup\small
+\begin{verbatim}
+r = (1577,526,421,345,117,56,50,39,22)
+x, hits = [0]*9, []
+for t in range(1,1056):
+    x = [a+b for a,b in zip(x,r)]
+    m = max(x)
+    if x.count(m) != 1: raise ValueError(t)
+    if m > 2*sum(r): hits.append((t,m))
+    x[x.index(m)] = 0
+    if t == 316: saved = x.copy()
+if x != saved or hits != [(961,6308)] or sum(r) != 3153:
+    raise ValueError("certificate failed")
+\end{verbatim}
+\endgroup
+The common post-cut state at $316$ and $1055$ is
+\[
+ (1577,1052,1684,2070,1170,1344,2350,663,0).
+\]
+The rates are fixed. Starting from this state every comparison in the next
+739 steps is strict at the maximum, so the same 739 choices, heights and
+successor states recur by induction. There are no earlier violations, and the
+only one in the block is at step 961. \hfill$\square$
+
+\smallskip
+{\small\color{slate}This answers the fixed-instance question in \cite[\S2.1]{jk}.
+The individual steps can be checked independently by last-cut times.
+The provenance of the computation and draft is given on page~5.}
+
+\newpage
+\topic{2 \quad Stability and the smallest counterexample}
+The example is stable under small independent perturbations. Here the rates
+are chosen once, then held fixed for the entire run.
+
+\begin{lemma}
+Replace $r_i$ in Theorem~1 by $r_i(1+e_i)$, where
+$\max_i |e_i|=\delta<1/4209$. All cuts and all strict violation times
+are preserved, using the \emph{new} total growth for the threshold.
+\end{lemma}
+
+\textbf{Proof.}
+Write $m,z$ for the largest and second largest grown heights at a step.
+The finite check on page~1 can be augmented, immediately before each cut,
+by the following lines inside the loop.
+\begingroup\small
+\begin{verbatim}
+    z = sorted(x)[-2]
+    if 4209*(m-z) < m+z: raise ValueError(t)
+    if m > 2*sum(r):
+        if x[0] != m or m != 4*r[0]: raise ValueError(t)
+    elif m > 4734: raise ValueError(t)
+\end{verbatim}
+\endgroup
+Given the same previous cuts, each height scales by its own rate factor.
+Since $(1-\delta)m>(1+\delta)z$, induction preserves all winners. The
+post-cut ages at both endpoints are $(1,2,4,6,10,24,47,17,0)$, so the
+perturbed run repeats too. A peak formerly at most 4734 stays below
+$6306(1-\delta)$. At the violation, four increments of the first rate
+exceed twice the new sum precisely when that rate exceeds the sum of
+the other eight. This follows from $1577(1-\delta)>1576(1+\delta)$.
+\hfill$\square$
+
+\parthead{The threshold for a first violation}
+\begin{theorem}
+For $n\le7$ we have $M_t<2S$ for every $t$, under every tie rule.
+Eight bamboos suffice to force $M_t>2S$ with a unique winner up to and
+including that step. For $n=8$, the maximum possible $M_t/S$ is $1710/839$.
+\end{theorem}
+
+\textbf{Lower examples.}
+Label the coordinates A through H. Each row below gives the rates and the
+chronological sequence of cuts. Starting with last-cut times $\ell_i=0$,
+at step $t$ check that $(t-\ell_i)r_i$ is maximal for the specified letter
+$i$, then set $\ell_i=t$.
+\begingroup\small
+\begin{verbatim}
+(11685,3187,2656,2274,1925,797,422,423)
+AAABACADAEABACADABAEACAFABDACAEABADACABAEADACABAHAGAFEADCBA
+
+(855,285,228,190,30,30,30,30)
+AAABACADABACADABACADABACADABACADABACADABACAHABADACABAGAFEADCBA
+\end{verbatim}
+\endgroup
+The first word has 59 unique choices. At step 58, B beats A by two, and
+at step 59, A reaches $46740>2\cdot23369$. In the second word, ties
+are allowed. At step 62, A reaches $3420$, giving $3420/1678=1710/839$.
+The upper bounds are proved on pages~3 and~4. Theorem~2 concerns a
+single violation. It does not assert minimality for forced recurrence.
+
+\newpage
+\topic{3 \quad A bound for every finite history}
+Fix $N=7$ or $8$. For $N=7$ pad shorter lists with zero rates and zero
+initial heights. A padded coordinate cannot be chosen since some positive
+rate grows at every step. Use $(a,b)=(2,1)$ for seven and $(1710,839)$
+for eight. We want the quantity
+\[
+ D=a\sum_i r_i-b M_T
+\]
+to be strictly positive for seven and nonnegative for eight at any target
+step $T\ge1$. The proof works with real rates and arbitrary choices among
+tied maxima.
+
+\parthead{Reverse words}
+Read a suffix of $m$ cuts backwards as $w=(w_0,\ldots,w_{m-1})$, starting
+with the cut at $T$. Rename coordinates in order of first appearance in
+this reversed word. Thus $w_0=0$. If $u$ names have appeared, the next
+letter is one of $0,\ldots,u-1$, or $u$ if $u<N$. Renaming rates and
+heights together preserves all comparisons.
+
+Let $y_i$ be the height just before growth at step $T-m+1$.
+For $0\le k<m$ let $p$ be the smallest $j>k$ with $w_j=i$, if one
+exists. Then the grown height at $T-k$ is
+\[
+ H_{k,i}=
+ \begin{cases}
+ (p-k)r_i & \text{if such a $p$ exists},\\
+ y_i+(m-k)r_i & \text{otherwise}.
+ \end{cases}
+\]
+Indeed, the nearest earlier cut of $i$ erased its previous height. If
+there was none in the window, it grew from $y_i$ for $m-k$ steps.
+In particular $M_T=H_{0,w_0}$. Legality supplies the linear inequalities
+$C_{k,i}=H_{k,i}-H_{k,w_k}\le0$.
+
+\parthead{Local certificate}
+For a word, the certificate gives an integer $d>0$ and nonnegative integer
+weights $q_{k,i}$, almost all zero. Expand
+\[
+ P=dD+b\sum_{k,i}q_{k,i} C_{k,i}.
+\]
+Every coefficient of a rate must be nonnegative. For seven, some rate of
+a name appearing in $w$ must have a strictly positive coefficient. That
+rate is positive even after padding. At a leaf all coefficients of the
+$y_i$ must also be nonnegative. At an internal node we use this local
+calculation only when $m=T$, so that every $y_i=0$.
+
+In the indicated cases, $dD\ge P>0$ for seven and $dD\ge P\ge0$ for
+eight. For example, with seven slots and reverse word ABA the last cut
+of A was two steps earlier. Thus $D=2\sum_{i\ne\mathrm{A}}r_i>0$, since
+B occurs. Here $d=1$ and all weights may be zero.
+
+For a weighted example consider the reverse word AB and zero initial
+heights. Then $H_{0,\mathrm A}=2r_{\mathrm A}$ and
+$C_{1,\mathrm A}=r_{\mathrm A}-r_{\mathrm B}$.
+For seven slots, $D+C_{1,\mathrm A}=r_{\mathrm A}+r_{\mathrm B}
++2\sum_{i\notin\{\mathrm A,\mathrm B\}} r_i>0$.
+This is the row \texttt{+ 1 7 1} in the first tree.
+For a longer history with this suffix we also need its children.
+
+\newpage
+\topic{4 \quad Certificate coverage and verification}
+Start at the root word $(0)$. At each internal node verify the zero-start
+case and require all children permitted by the naming rule on page~3.
+At each leaf allow \emph{any} nonnegative initial heights. After $T$ letters a history reaches its zero initial state, unless it has
+already reached a leaf. The appropriate inequality therefore holds for
+every history, however long. This completes the upper bounds of Theorem~2
+once the following two finite checks are performed.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certificate & \texttt{baum7.txt} & \texttt{baum8.txt}\\
+\midrule
+Total nodes & 27,104 & 191,250\\
+Internal nodes & 3,884 & 23,964\\
+Leaves & 23,220 & 167,286\\
+Greatest word length & 33 & 41\\
+Stored comparison weights & 112,323 & 856,355\\
+\bottomrule
+\end{tabular}
+\end{center}
+The greatest word length bounds the suffix inspected at any one node.
+It imposes no time horizon on the theorem.
+
+\parthead{How to audit the files}
+After the header, each row encodes one node in preorder. The sign
+\texttt{+} means internal and \texttt{-} means leaf. The next integer
+is $d$. Each remaining pair $(Nk+i,q)$ contributes $bqC_{k,i}$.
+The checker generates the required children in increasing order, rejects
+missing or extra rows, and uses only integer arithmetic.
+
+To expand $P$, initialize the coefficients of all rates to $ad$ and those
+of the post-cut heights to zero. Move through the reverse word. First set
+the coefficient of the winner's height to zero because its post-cut height
+was zero. At $k=0$ subtract $bd$ from its coefficient to insert the target
+term. Add each comparison's weight $bq$ to the competitor's coefficient
+and subtract it from the winner's. Each grown height is its previous
+post-cut height plus one increment, so add the resulting height coefficients
+to the corresponding rate coefficients. At the end the remaining height
+coefficients multiply the $y_i$. This implements the expansion on page~3.
+The checks are in \texttt{verify\_bounds.py}. No optimizer is needed.
+
+\parthead{The small-garden supremum}
+For $n=1$ the normalized peak is 1. For fixed $2\le n\le7$, take
+$(2q+1,2,1,\ldots,1)$ with integer $q\ge1$. Greedy selects the first
+coordinate $q$ times, then the second, and at step $q+2$ the first has
+height $4q+2$. The ratio $(4q+2)/(2q+n+1)$ tends to 2. Thus the strict
+bound for each of these sizes has supremum 2, which is never attained.
+
+\newpage
+\topic{5 \quad Context and reproducibility}
+The general conjecture that Greedy maintains a normalized peak of at most
+two was already refuted in \cite[\S4]{jkl}, later developed in \cite{jk}.
+The latter asks about infinitely many violations in a \emph{fixed} instance.
+The construction in \cite{omega} permits arbitrarily many violations with
+an instance depending on the requested count. Report \cite{rates} studies
+the number of distinct rates, a different parameter. A 33-bamboo witness
+with a Lean verification is given in \cite{thirtythree}.
+
+The study~\cite[\S8]{bounds} gives $4\le n_*\le10$ for the least counterexample
+size and explicitly asks both questions addressed here. That study uses
+backwards cut trees for small sizes and linear constraints for a fixed
+word. The contribution here is the particular recurrent orbit, the size
+threshold and the sharp eight-bamboo bound with covering certificates.
+The global worst-case value for arbitrary $n$ is not determined here.
+Other policies already achieve a worst-case guarantee of two~\cite{policies}.
+
+\parthead{Verification and provenance}
+The file \texttt{anc/verify.py} checks the nine rates by last-cut times,
+including Lemma~1. The two trees and \texttt{anc/verify\_bounds.py} check
+Theorem~2. The additional Lean 4.29.0 files in the supplement verify the
+recurrence and both bounds. The recurrence uses kernel computation.
+The tree scans rely on \texttt{native\_decide}, adding trust in the native
+evaluation pipeline. Lemma~1 is an elementary argument with a Python check.
+
+The RoboterAtlas Research team initiated the project, set the research
+direction and requested critical testing. OpenAI Codex developed the
+examples, proofs, search and verification code, formalizations and manuscript
+after selecting the problem. The appendix explains the search and a single
+alternative cut. This preprint has not been peer reviewed.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{jk}
+\pap{https://arxiv.org/abs/2612.39661v1}{Greedy is not Optimal for Bamboo Garden Trimming}.
+arXiv:2612.39661v1, 23 December 2026.
+\bibitem{jkl}
+\pap{https://arxiv.org/abs/2602.18610v1}{Strengths and Limitations of Greedy in Cup Games}.
+arXiv:2602.18610v1, 20 February 2026. See the first version.
+\bibitem{bounds}
+\pap{https://doi.org/10.5281/zenodo.25675697}{Backlog Lower Bounds for Greedy Bamboo Garden Trimming}.
+Version 1.2.1, Zenodo, 27 December 2026.
+\bibitem{omega} The Omega Institute, \href{https://github.com/the-omega-institute/trureturing-research/issues/276}{research issue \#276}.
+Online report, 24 December 2026.
+\bibitem{rates} The Omega Institute, \href{https://github.com/the-omega-institute/trureturing-research/issues/292}{research issue \#292}.
+Online report, 24 December 2026.
+\bibitem{thirtythree}
+\pap{https://doi.org/10.5281/zenodo.25653866}{A Thirty-Three-Bamboo Counterexample Refuting Backlog Two for the Reduce-Max Trimming Algorithm}.
+Zenodo, 26 December 2026.
+\bibitem{policies}
+\pap{https://arxiv.org/abs/2201.07350}{Bamboo Trimming Revisited: Simple Algorithms Can Do Well Too}.
+SPAA 2022, pp.~411--417.
+\end{thebibliography}
+\endgroup
+\newpage
+\topic{Appendix \quad Finding the rates and changing one cut}
+
+\parthead{From a search hit to nine small integers}
+If the fastest bamboo A waits four steps, then $4r_A>2S$ precisely
+when $r_A>\sum_{i\ne A} r_i$. We therefore searched for such delays
+inside a cycle. We varied growth rates, discarded ties at the maximum
+and compared vectors of ages since the most recent cuts. The search
+was heuristic. Its output only suggested candidate words.
+
+One recorded candidate had growth rates
+\[
+ (990000,330002,264003,216922,73420,35095,31100,24466,13838).
+\]
+Replay the first 1055 steps. For a prescribed winner $i$ of age $p$
+against $j$ of age $q$, a strict win imposes $p r_i>q r_j$.
+Keep the largest $q/p$ for each ordered pair. This reduces 8440
+comparisons to 72. Starting with all rates equal to one, sweep the
+ordered pairs lexicographically, updating in place, then update A.
+\[
+ r_i\gets\max(r_i,\lfloor q r_j/p\rfloor+1),\qquad
+ r_A\gets\max(r_A,1+\sum_{j\ne A}r_j).
+\]
+The first sweep with no change is number 33. It yields the rates of
+Theorem~1. Each update preserves the componentwise upper bound given
+by the initial feasible candidate. The iterates are nondecreasing
+integers and thus stabilize. Replaying the result verifies the same
+word and the same cycle. The proof on page~1 stands on its own.
+
+\parthead{An intervention in the fixed example}
+We now allow a single prescribed cut. The measurement
+still precedes the cut. Label the bamboos A through I in their listed
+order. At step 956 Greedy cuts E at 3159, just above A at 3154.
+Cutting A instead and immediately reverting to Greedy changes the
+all-time peak to 4734. A different override at 960 delays the violation.
+
+\begin{center}\small
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Override & Equal post-cut states & Peak & First violation\\
+\midrule
+None & 316 and 1055 & 6308 & 961\\
+A instead of E at 956 & 1062 and 1374 & 4734 & none\\
+A instead of B at 960 & 1053 and 1792 & 6308 & 1698\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{anc/reconstruct.py} checks the rate reduction and all
+three rows. For each row it checks the full prefix and one complete
+cycle with unique maxima. Both matching states are past any override,
+so induction applies again. The reduction $(6308-4734)/6308$ is about
+$24.95\%$ in this particular model.
+
+\medskip
+{\small\color{slate}Motivation. The Berlin lectures (version 1.0, p.~23) discuss
+a fifth and sixth dimension in terms of organization
+and its development over time. Our analogy treats the full vector of heights
+as the present organization and asks which futures each cut permits.
+The proofs rely solely on discrete inequalities and state recurrence.}
+\end{document}

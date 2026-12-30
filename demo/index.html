@@ -1,0 +1,154 @@
+<!doctype html><html lang="de"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Neun Zahlen, eine Endlosschleife</title>
+<style>
+*{box-sizing:border-box}html{--bg:#f9f7ef;--ink:#123a34;--pale:#deeadf;--d:#4a665e;--g:#0e594a;--rust:#ad391a;--line:#cbd4c5;color:var(--ink);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:auto;width:min(1180px,91vw);padding-bottom:42px}a{color:var(--g);text-underline-offset:.2em}h1,h2,p{margin:0}h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.02;letter-spacing:-.048em}h1{font-size:clamp(2.65rem,5.6vw,5.1rem)}header,footer,.line,.buttons,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{border-bottom:1px solid var(--line);min-height:72px;font-size:.92rem}header strong{display:flex;align-items:center;gap:10px;font-size:1rem}header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}nav{gap:22px}button{font:inherit;color:var(--ink);font-weight:550;padding:.59rem .93rem;border:1px solid #b9c6b8;border-radius:7px;background:transparent;cursor:pointer;font-size:.95rem;line-height:1.4}button:hover{background:var(--pale)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d3743f;outline-offset:4px}.solid,button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:white}.solid:hover{background:#123a34}.hero{display:grid;grid-template-columns:.85fr 1.26fr;gap:4%;align-items:center;padding:3rem 0 2rem}.intro p{max-width:40ch;margin-top:1.25rem;font-size:clamp(1rem,1.45vw,1.12rem);color:var(--d)}.intro .ask{font-weight:600;color:var(--ink)}.intro button{margin-top:1.4rem}.plot{min-width:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:1rem 0}.plot .line{align-items:baseline}.big{font-size:clamp(2rem,3.7vw,3.25rem);font-variant-numeric:tabular-nums}.alert{color:var(--rust)}#reading{font-size:1rem;text-align:right;font-weight:600}svg{display:block}.board{width:100%;overflow:visible}.board text{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}.board .red{fill:var(--rust);font-weight:bold}.move{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem}.move button{padding:.4rem .75rem;font-size:1.12rem}input{width:100%;accent-color:var(--g);margin:0;cursor:ew-resize}.buttons{justify-content:flex-start;gap:.5rem}.plot .buttons{margin-top:1.1rem}.plot .buttons button{font-variant-numeric:tabular-nums;font-size:.87rem;padding:.4rem .68rem}.hint{padding-top:.85rem;color:var(--d);font-size:.9rem;min-height:3.5rem}.demo{border-top:1px solid var(--line);padding:2.25rem 0;display:grid;grid-template-columns:1fr 1.15fr;gap:7%}h2{font-size:clamp(2rem,3.4vw,3.1rem);text-wrap:balance}.demo p{margin-top:1rem}.demo .buttons{margin-top:1.1rem}.panel{align-self:center;background:#e7eee2;padding:clamp(1rem,2.7vw,2rem);border-radius:6px}.panel .line{align-items:baseline}.panel b{font-variant-numeric:tabular-nums}.panel p,.muted,footer{color:var(--d)}.panel #answer{margin:0;color:var(--ink);font-weight:600}#pair{display:block;width:100%;margin:.65rem auto .35rem}#pair text{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;fill:var(--ink);font-size:15px}.small,footer{font-size:.88rem}#verify{margin:.9rem 0 0}.result{font-size:.95rem;line-height:1.5}.claim{font:1.5rem/1.3 Georgia,serif;color:var(--ink);margin-top:.8rem}.lab{border-top:1px solid var(--line);padding:1.4rem 0}summary{cursor:pointer;font-weight:600;font-size:1.03rem}details p{max-width:79ch;margin:.85rem 0}.equation{font-family:ui-monospace,Menlo,monospace;font-size:.96rem;font-weight:500;background:#e8eee4;padding:.65rem 1rem;overflow-wrap:anywhere;margin-top:1rem;display:inline-block}footer{border-top:1px solid var(--line);border-bottom:0;padding:1rem 0}.outline{border-color:var(--g);color:var(--g)}
+@media(max-width:850px){.hero,.demo{grid-template-columns:1fr;gap:1.6rem}.hero{padding:1.7rem 0 1.25rem}.intro p{max-width:55ch;margin-top:.8rem}.intro button{margin-top:1rem}.plot{padding:1rem 0 1.25rem;border-bottom:none}.demo{padding:1.7rem 0}nav{gap:.85rem}header{min-height:60px}.intro h1 br{display:none}.intro h1{max-width:16ch}.hint{min-height:2rem}.plot .buttons{gap:.4rem}.board text{font-size:18px}.board .ticks{font-size:17px}}
+@media(max-width:540px){.hero{gap:1.3rem}.plot .buttons button{padding:.32rem .44rem;font-size:.81rem}.plot .buttons{gap:.38rem}.intro h1{font-size:clamp(2.3rem,10.2vw,3.15rem);max-width:13ch}.board text{font-size:20px}#reading{font-size:.85rem}.plot .line{gap:.7rem}header strong{font-size:.95rem}nav{font-size:.84rem}header{padding:.65rem 0}header nav a+a{display:none}.panel{padding:1rem .8rem}.demo{gap:1.3rem}.demo .buttons button{font-size:.9rem}#pair text{font-size:16px}.big{font-size:1.88rem}.small{font-size:.86rem}}
+</style></head>
+<body><header><strong><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="0" width="32" height="32" rx="8" fill="#105749"/><path d="M10 24V13m6 11V6m6 18v-8" stroke="#f5f5e8" stroke-width="3.2"/><path d="M6 10H26" stroke="#ed9166" stroke-width="2"/></svg>Bambusversuch</strong><nav><a href="#choice">Einmal eingreifen</a><a href="#proof">Beweis prüfen</a></nav></header>
+<main>
+<section class="hero"><div class="intro"><h1>Neun Zahlen, <br>eine Endlosschleife.</h1>
+<p>Neun Bambuspflanzen wachsen in jedem Takt um feste Beträge. Du misst die höchste und schneidest sie bis zum Boden zurück.</p>
+<p>Alle zusammen wachsen pro Takt um 3.153. Die rote Linie liegt beim Doppelten.</p>
+<p class="ask">Wie oft kann eine Pflanze diese Linie überschreiten?</p>
+<button id="stepStory" class="solid">Zur ersten Überschreitung →</button></div>
+<div class="plot"><div class="line"><span class="big" id="clock">Takt 960</span><span id="reading"></span></div>
+<svg id="chart" class="board" role="img" aria-label="Höhen vor dem Schnitt" viewBox="0 0 620 350"></svg>
+<div class="move"><button id="prev" aria-label="Einen Takt zurück">←</button><input type="range" min="1" max="2440" value="960" step="1" id="slider" aria-label="Takt"><button id="next" aria-label="Einen Takt weiter">→</button></div>
+<div class="buttons" id="jump"></div>
+<div aria-live="polite" id="hint" class="hint"></div>
+</div></section>
+<section class="demo" id="choice"><div>
+<h2>Ein Schnitt ändert alles.</h2>
+<p>Du darfst ein einziges Mal A schneiden, obwohl eine andere Pflanze höher ist. Danach gilt sofort wieder die alte Regel.</p>
+<p>Was hilft dauerhaft? Wähle einen der beiden Zeitpunkte und sieh dir an, wie es weitergeht.</p>
+<div class="buttons"><button id="early" aria-pressed="false">Takt 956</button><button id="late" aria-pressed="false">Takt 960</button><button id="normal" aria-pressed="true">Keine Ausnahme</button></div></div>
+<div class="panel" aria-live="polite"><b id="which">Ohne Ausnahme</b><p id="decision"></p>
+<div class="claim" id="peak"></div><p class="small" id="reason"></p></div></section>
+<section class="demo" id="proof">
+<div><h2>Warum wiederholt sich die Spitze ohne Eingriff?</h2><p>Vergleiche alle neun Höhen <strong>nach</strong> den Schnitten 316 und 1.055. Sie stimmen paarweise überein. Die nächste Pflanze ist jeweils eindeutig die höchste.</p>
+<p>Damit beginnt dieselbe Folge von 739 Schritten von vorn. In ihr liegt genau eine Überschreitung.</p>
+<div class="claim">961 + 739 × k &nbsp; für k = 0, 1, 2, …</div>
+<div class="buttons"><button id="stateA">Takt 316</button><button id="stateB">Takt 1.055</button></div></div>
+<div class="panel"><div class="line"><b>Höhen nach dem Schnitt</b><span class="small">A bis I</span></div>
+<svg id="pair" viewBox="0 0 500 158" role="img" aria-label="Vergleich der neun Höhen nach den Takten 316 und 1055"></svg>
+<p id="answer"></p><button class="solid" id="verify">1.055 Schritte nachrechnen</button><p id="verdict" class="result" role="status" hidden></p></div></section>
+<section class="lab" id="exercise"><details><summary>Warum meldet der zweite Prüfer keinen Treffer?</summary>
+<p>Ein Prüfer liest die Werte nach dem Schnitt ab. Er findet bis Takt 1.055 keine Überschreitung. Ist das ein Gegenbeweis?</p>
+<div class="buttons"><button id="yes">Ja, ein Widerspruch</button><button id="no">Nein, andere Messung</button></div>
+<p id="explain" role="status" hidden></p>
+</details></section>
+<section class="lab"><details><summary>Raten und Rechenweg</summary>
+<div class="equation">1.577 · 526 · 421 · 345 · 117 · 56 · 50 · 39 · 22</div>
+<p>Der erste Rechenweg addiert die Raten. Der zweite merkt sich den letzten Schnitt jeder Pflanze und multipliziert ihre Rate mit der seither verstrichenen Zeit. Beide beginnen bei null. Die erste Messung heißt hier Takt 1.</p>
+<p>Es geht um ein diskretes Rechenmodell. Die Schwelle ist eine mathematische Vergleichsgröße. Die Grafik bietet einen Ausschnitt, der Beweis gilt für unbegrenzt viele Takte.</p>
+<p>RoboterAtlas Research initiierte das Projekt. OpenAI Codex entwickelte das Beispiel, die Beweisführung und den Prüfcode. Eine unabhängige fachliche Begutachtung steht aus.</p>
+</details></section>
+</main>
+<footer><span>RoboterAtlas Research · 30. Dezember 2026</span><a href="https://arxiv.org/pdf/2612.39661v1#page=5" rel="noreferrer" target="_blank">Offene Frage, Abschnitt 2.1 ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),rate=[1577,526,421,345,117,56,50,39,22],total=rate.reduce((a,b)=>a+b),limit=2*total,fmt=x=>x.toLocaleString('de-DE'),letters='ABCDEFGHI';
+const frames=[null],hits=[],postHits=[];let h=rate.map(()=>0);
+for(let t=1;t<=2440;t++){
+ const before=h.map((v,i)=>v+rate[i]),top=Math.max(...before),j=before.indexOf(top);
+ if(before.lastIndexOf(top)!==j)throw Error('Gleichstand in Takt '+t);
+ h=before.slice();h[j]=0;
+ frames.push({before,after:h.slice(),top,j});
+ if(top>limit)hits.push(t);
+ if(Math.max(...h)>limit)postHits.push(t);
+}
+const ns='http://www.w3.org/2000/svg';
+function mark(node,tag,attrs,copy){
+ const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(copy!=null)e.textContent=copy;node.append(e);return e
+}
+const line=(svg,x1,y1,x2,y2,c,w=1)=>mark(svg,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':w});
+const label=(svg,x,y,text,cls='',anchor='middle')=>mark(svg,'text',{x,y,'text-anchor':anchor,class:cls},text);
+const jumps=[1,316,960,961,1055,1700,2439];let current=960;
+function change(t){
+ current=Math.max(1,Math.min(frames.length-1,t));const f=frames[current],svg=$('chart'),over=f.top>limit;
+ svg.replaceChildren();svg.setAttribute('aria-label','Vor dem Schnitt in Takt '+current+' sind die Höhen '+f.before.join(', ')+'.');
+ const bottom=296,top=y=>bottom-y/limit*235;
+ line(svg,5,bottom,615,bottom,'#7e9485',1.4);
+ line(svg,5,top(total),615,top(total),'#d6ded4').setAttribute('stroke-dasharray','5 6');
+ f.before.forEach((y,i)=>{
+  const x=40+i*67.6,Y=top(y),color=f.j===i?(over?'#b63819':'#0c5547'):'#56876c';
+  const barHeight=bottom-Y;
+  mark(svg,'rect',{x:x-10,y:Y,width:20,height:barHeight,fill:color,rx:Math.min(3,barHeight/3)});
+  if(barHeight>6)line(svg,x-5,Y+3,x-5,bottom-1,'#f5f5e5',1.2).setAttribute('opacity','.37');
+  for(let p=bottom-27;p>Y+8;p-=30)line(svg,x-11,p,x+11,p,'#f9f7ef',1.7).setAttribute('opacity','.82');
+  if(barHeight>54){
+   const d=i%2?-1:1;
+   mark(svg,'path',{d:'M '+(x+d*8)+' '+(Y+29)+' q '+(d*5)+' -19 '+(d*21)+' -20 q '+(-d*1)+' 14 '+(-d*21)+' 20',fill:color});
+  }
+  const text=label(svg,x,Math.abs(Y-61)<24?Y-14:Y-9,fmt(y),over&&f.j===i?'red':'');
+  if(f.j===i)text.setAttribute('style','font-weight:700');
+  label(svg,x,bottom+25,letters[i],'ticks');
+ });
+ line(svg,5,61,615,61,'#bd4628',1.8).setAttribute('stroke-dasharray','6 3');
+ label(svg,615,32,'Grenze 6.306','red','end');
+ $('clock').textContent='Takt '+fmt(current);$('reading').textContent=letters[f.j]+' erreicht '+fmt(f.top);
+ $('reading').className=over?'alert':'';
+ $('hint').textContent=over?'Zwei Einheiten über der Grenze. Der Abstand ist zu klein, um im Maßstab sichtbar zu sein.':current===960?'Jetzt wird B geschnitten. Danach wächst A noch einen Takt.':current===316||current===1055?'Nach diesem Schnitt stimmen die neun Höhen mit denen im Vergleichstakt überein.':'Die höchste Pflanze ist '+letters[f.j]+'. Nach der Messung wird sie auf null gesetzt.';
+ $('slider').value=current;$('prev').disabled=current===1;$('next').disabled=current===2440;
+ $('stepStory').textContent=current<961?'Zur ersten Überschreitung →':current<1700?'739 Takte weiter →':current<2439?'Zur nächsten Überschreitung →':'Zurück zu Takt 960';
+ for(const b of $('jump').children)b.setAttribute('aria-pressed',String(+b.dataset.step===current));
+}
+for(const t of jumps){
+ const b=document.createElement('button');b.textContent=fmt(t);b.dataset.step=t;b.setAttribute('aria-label','Takt '+fmt(t));b.onclick=()=>change(t);$('jump').append(b)
+}
+$('stepStory').onclick=()=>change(current<961?961:current<1700?1700:current<2439?2439:960);
+$('slider').oninput=e=>change(+e.target.value);$('prev').onclick=()=>change(current-1);$('next').onclick=()=>change(current+1);
+for(const [id,t] of [['stateA',316],['stateB',1055]])$(id).onclick=()=>{change(t);$('clock').scrollIntoView({block:'start'})};
+const left=frames[316].after,right=frames[1055].after,pair=$('pair');
+for(let i=0;i<9;i++){
+ const x=35+53.6*i;label(pair,x,19,letters[i]);const height=left[i]/2350*43;
+ mark(pair,'rect',{x:x-6.5,y:73-height,width:13,height:height,fill:'#12584a',rx:1.5});
+ mark(pair,'rect',{x:x-6.5,y:84,width:13,height:right[i]/2350*43,fill:'#689379',rx:1.5});
+ label(pair,x,150,fmt(left[i]));
+}
+line(pair,9,78.5,490,78.5,'#9ab4a1');$('answer').textContent=left.filter((v,i)=>v===right[i]).length+' von 9 Werten identisch';
+$('verify').onclick=()=>{
+ const ages=rate.map(()=>0);let peak=[],one,two,minimum=Infinity;
+ const finding=$('verdict');finding.hidden=false;
+ try{
+  for(let t=1;t<=1055;t++){
+   const v=ages.map((last,i)=>rate[i]*(t-last)),sorted=[...v].sort((a,b)=>b-a);
+   minimum=Math.min(minimum,sorted[0]-sorted[1]);if(minimum<=0||!v.every((num,i)=>num===frames[t].before[i]))throw Error('Abweichung in Takt '+t);
+   if(sorted[0]>limit)peak.push(t);ages[v.indexOf(sorted[0])]=t;
+   const result=ages.map((last,i)=>rate[i]*(t-last));if(!result.every((num,i)=>num===frames[t].after[i]))throw Error('Rücksetzung in Takt '+t);
+   if(t===316)one=result;if(t===1055)two=result
+  }
+  if(!one.every((x,i)=>x===two[i])||peak.length!==1||peak[0]!==961||limit!==6306)throw Error('Erwartetes Ergebnis fehlt.');
+  finding.textContent='Beide Rechnungen stimmen in allen 1.055 Takten überein. Kein Gleichstand an der Spitze. Eine Überschreitung bei 961. Der gesamte Zustand wiederholt sich nach 739 Takten.';
+ }catch(e){finding.textContent='Prüfung fehlgeschlagen. '+e.message}
+};
+for(const answer of ['yes','no'])$(answer).onclick=()=>{
+ const v=$('explain');v.hidden=false;v.textContent=(answer==='yes'?'Schau auf den Messzeitpunkt. ':'Genau. ')+
+ 'In Takt 961 beträgt das Maximum vorher '+fmt(frames[961].top)+' und nachher '+fmt(Math.max(...frames[961].after))+'. Der zweite Prüfer zählt '+postHits.filter(t=>t<=1055).length+' Treffer. Er hat die falsche Größe gemessen.';
+ $('yes').setAttribute('aria-pressed',String(answer==='yes'));$('no').setAttribute('aria-pressed',String(answer==='no'));
+};
+function intervention(t0){
+ const cfg=({0:[316,1055,961,6308],956:[1062,1374,null,4734],960:[1053,1792,1698,6308]})[t0];
+ const [l,r,first,maximum]=cfg, last=rate.map(()=>0);let peak=0,state,desc='',above=[];
+ for(let t=1;t<=r;t++){
+  const v=last.map((s,i)=>(t-s)*rate[i]),m=Math.max(...v),j=v.indexOf(m);
+  if(v.lastIndexOf(m)!==j)throw Error('Gleichstand bei '+t);
+  if(t===t0)desc='A steht bei '+fmt(v[0])+', '+letters[j]+' bei '+fmt(m)+'. ';
+  last[t===t0?0:j]=t;
+  peak=Math.max(peak,m);if(m>limit)above.push(t);
+  if(t===l)state=last.map(s=>t-s);
+  if(t===r&&!last.every((s,i)=>t-s===state[i]))throw Error('Kein vollständiger Zyklus');
+ }
+ if(peak!==maximum||above.length!==(first?1:0)||(first&&above[0]!==first))throw Error('Prüfung fehlgeschlagen');
+ for(const [id,when] of [['normal',0],['early',956],['late',960]])$(id).setAttribute('aria-pressed',String(when===t0));
+ $('which').textContent=t0?'Einmal A in Takt '+t0:'Ohne Ausnahme';
+ $('decision').textContent=desc+(t0===956?'Alle künftigen Spitzen bleiben unter der Grenze.':t0===960?'In Takt 961 geht es gut. Die Überschreitung kommt in Takt 1.698 zurück.':'Die erste Überschreitung kommt in Takt 961. Danach passiert es alle 739 Takte wieder.');
+ $('peak').textContent='Die Spitze liegt bei '+fmt(peak)+'.';
+ $('reason').textContent='Der gesamte Zustand nach Takt '+fmt(l)+' kehrt nach Takt '+fmt(r)+' zurück. Diese '+(r-l)+' Schritte wiederholen sich unbegrenzt.';
+}
+$('early').onclick=()=>intervention(956);$('late').onclick=()=>intervention(960);$('normal').onclick=()=>intervention(0);
+intervention(0);change(current);
+</script></body></html>
