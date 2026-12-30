@@ -39,4 +39,4 @@ The final command requires Lean 4.29.0. The recurrence uses kernel computation. 
 
 The RoboterAtlas Research team initiated the project, set the research direction and requested critical testing. OpenAI Codex selected the problem and developed the examples, proofs, search and verification code, formalizations and manuscript. No independent human review is claimed.
 
-See the [proposed license terms](LICENSE).
+Text and figures: CC BY 4.0. Code and certificate data: MIT. See [LICENSE](LICENSE).
